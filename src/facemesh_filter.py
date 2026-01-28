@@ -120,7 +120,7 @@ def main():
     options = FaceLandmarkerOptions(
         base_options=BaseOptions(model_asset_buffer=model_data),
         running_mode=RunningMode.VIDEO,
-        num_faces=5,  # 여러 얼굴 지원
+        num_faces=5,  
         min_face_detection_confidence=0.5,
         min_face_presence_confidence=0.5,
         min_tracking_confidence=0.5,
@@ -213,12 +213,6 @@ def main():
                         nose_tip = face_landmarks[1]
                         print(f"Nose Tip: x={nose_tip.x:.4f}, y={nose_tip.y:.4f}, z={nose_tip.z:.4f}")
                         last_print_time = current_time
-
-            # FPS 표시
-            fps = 1 / (current_time - prev_time) if (current_time - prev_time) > 0 else 0
-            prev_time = current_time
-
-            cv2.putText(image, f"FPS: {int(fps)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
 
             # 결과 출력
             cv2.imshow('MediaPipe FaceMesh Filter', image)
